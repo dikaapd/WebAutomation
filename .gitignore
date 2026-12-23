@@ -1,3 +1,6 @@
 node_modules/
 visual/actual/
 visual/diff/
+.DS_Store
+*.log
+.env
