@@ -7,7 +7,7 @@ const InventoryPage = require('../pages/InventoryPage');
 const PASSWORD = 'secret_sauce';
 const LOGIN_URL = 'https://www.saucedemo.com/';
 
-describe('Login SauceDemo', function () {
+describe('SauceDemo login page', function () {
   let driver;
   let loginPage;
 
@@ -22,7 +22,7 @@ describe('Login SauceDemo', function () {
   });
 
   // ================= POSITIVE =================
-  it('TC01 - Login berhasil dengan kredensial valid', async function () {
+  it('TC01 - Log in with valid credentials', async function () {
     const inventoryPage = new InventoryPage(driver);
 
     await loginPage.login('standard_user', PASSWORD);
@@ -43,15 +43,15 @@ describe('Login SauceDemo', function () {
   const negativeCases = [
     {
       id: 'TC02',
-      name: 'Login gagal dengan password salah',
+      name: 'Wrong password shows an error',
       username: 'standard_user',
-      password: 'password_salah',
+      password: 'wrong_password',
       error: 'Epic sadface: Username and password do not match any user in this service',
       screenshot: 'tc02-wrong-password',
     },
     {
       id: 'TC03',
-      name: 'Login gagal dengan username tidak terdaftar',
+      name: 'Unregistered username shows an error',
       username: 'user_tidak_ada',
       password: PASSWORD,
       error: 'Epic sadface: Username and password do not match any user in this service',
@@ -59,7 +59,7 @@ describe('Login SauceDemo', function () {
     },
     {
       id: 'TC04',
-      name: 'Login gagal dengan user terkunci (locked_out_user)',
+      name: 'Locked-out user cannot log in',
       username: 'locked_out_user',
       password: PASSWORD,
       error: 'Epic sadface: Sorry, this user has been locked out.',
@@ -67,7 +67,7 @@ describe('Login SauceDemo', function () {
     },
     {
       id: 'TC05',
-      name: 'Login gagal dengan username kosong',
+      name: 'Empty username shows an error',
       username: '',
       password: PASSWORD,
       error: 'Epic sadface: Username is required',
@@ -75,7 +75,7 @@ describe('Login SauceDemo', function () {
     },
     {
       id: 'TC06',
-      name: 'Login gagal dengan password kosong',
+      name: 'Empty password shows an error',
       username: 'standard_user',
       password: '',
       error: 'Epic sadface: Password is required',
@@ -83,7 +83,7 @@ describe('Login SauceDemo', function () {
     },
     {
       id: 'TC07',
-      name: 'Login gagal dengan username dan password kosong',
+      name: 'Empty username and password show an error',
       username: '',
       password: '',
       error: 'Epic sadface: Username is required',

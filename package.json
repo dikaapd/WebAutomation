@@ -1,7 +1,7 @@
 {
-  "name": "saucedemo-selenium",
+  "name": "web-automation-saucedemo-login",
   "version": "1.0.0",
-  "description": "Automation test login SauceDemo: Selenium WebDriver + POM + Visual Regression (PixelMatch & PNGJS)",
+  "description": "SauceDemo login UI tests: Selenium WebDriver, Page Object Model and visual regression (PixelMatch, PNGJS)",
   "scripts": {
     "test": "mocha",
     "test:headed": "cross-env HEADED=true mocha",
@@ -13,5 +13,12 @@
     "pixelmatch": "5.3.0",
     "pngjs": "^7.0.0",
     "selenium-webdriver": "^4.25.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dikaapd/WebAutomation.git"
   }
 }
